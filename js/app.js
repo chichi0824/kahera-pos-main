@@ -336,7 +336,7 @@
     });
     syncCartPrices();
     S.view = store.get('view', 'register');
-    S.cat = 'all'; S.q = ''; S.registerSort = 'alphabetical'; S.registerStatus = 'all'; S.paying = false; S.method = 'cash'; S.menuAdminCat = 'all'; S.menuAdminAvailability = 'all'; S.menuAdminSort = 'alphabetical'; S.menuAdminQuery = '';
+    S.cat = 'all'; S.q = ''; S.registerSort = 'alphabetical'; S.registerStatus = 'available'; S.paying = false; S.method = 'cash'; S.menuAdminCat = 'all'; S.menuAdminAvailability = 'all'; S.menuAdminSort = 'alphabetical'; S.menuAdminQuery = '';
   }
   function saveCart() { store.set('cart', S.cart); }
   function syncCartPrices() {
@@ -1057,6 +1057,8 @@
       S.cat = b.getAttribute('data-cat'); renderCats(); renderGrid();
     });
     byId('k-search').addEventListener('input', function (e) { S.q = e.target.value; renderGrid(); });
+    byId('register-sort').value = S.registerSort || 'alphabetical';
+    byId('register-status').value = S.registerStatus || 'available';
     byId('register-sort').addEventListener('change',function(e){S.registerSort=e.target.value;renderGrid();});
     byId('register-status').addEventListener('change',function(e){S.registerStatus=e.target.value;renderGrid();});
     byId('k-search').addEventListener('keydown', function (e) {
