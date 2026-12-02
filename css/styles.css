@@ -5916,35 +5916,3 @@ body::before {
   margin-top: 0;
 }
 
-/* Masonry-style POS catalog: let each card use its own content height.
-   CSS columns avoid the blank row space created by equal-height grid tracks. */
-.view-register .catalog > .grid > .category-section > .category-grid {
-  display: block;
-  column-count: 3;
-  column-gap: 12px;
-}
-.view-register .catalog > .grid > .category-section > .category-grid > .tile.tile-choice {
-  display: grid;
-  width: 100%;
-  margin: 0 0 12px;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-}
-@media (min-width: 900px) and (max-width: 1300px),
-       (min-width: 701px) and (max-width: 844px) {
-  .view-register .catalog > .grid > .category-section > .category-grid {
-    column-count: 2;
-  }
-}
-@media (max-width: 700px) {
-  .view-register .catalog > .grid > .category-section > .category-grid {
-    column-count: 2;
-    column-gap: 8px;
-  }
-}
-@media (max-width: 420px) {
-  .view-register .catalog > .grid > .category-section > .category-grid {
-    column-count: 1;
-  }
-}
-
