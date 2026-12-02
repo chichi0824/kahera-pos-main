@@ -5916,3 +5916,48 @@ body::before {
   margin-top: 0;
 }
 
+
+
+/* Consistent, compact search refinements for Register and Menu management. */
+.catalog-tools { gap: 10px; }
+.catalog-refinements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.catalog-refinements label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.catalog-refinements select {
+  min-width: 145px;
+  max-width: 100%;
+  padding: 8px 30px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+}
+.menu-admin-refinements { padding: 2px 0 4px; }
+@media (min-width: 760px) {
+  .view-register .catalog-tools {
+    grid-template-columns: minmax(240px, 1fr) auto;
+    align-items: center;
+  }
+  .view-register .catalog-tools > .catalog-refinements {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 560px) {
+  .catalog-refinements { width: 100%; }
+  .catalog-refinements label { flex: 1 1 145px; }
+  .catalog-refinements select { flex: 1; min-width: 0; }
+}
