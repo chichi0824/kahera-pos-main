@@ -60,9 +60,18 @@
     </div>
     <section id="order-success" class="success-panel" hidden aria-live="polite">
       <div class="success-icon">✓</div><p class="eyebrow">ORDER RECEIVED</p><h2>Thank you for your order!</h2>
-      <p>Your order number is <strong id="success-number"></strong>.</p>
-      <p id="success-detail"></p><p class="success-unpaid">Payment status: <strong>Unpaid</strong> · Cash on pickup/delivery</p>
-      <button id="order-again" class="submit-order" type="button">Place another order</button>
+      <p class="success-order-number">Order <strong id="success-number"></strong></p>
+      <div class="customer-receipt" id="customer-receipt">
+        <div class="receipt-brand"><strong id="receipt-store-name">Victoria's</strong><span>ORDER RECEIPT</span></div>
+        <div class="receipt-meta"><div><small>Date</small><strong id="receipt-date"></strong></div><div><small>Payment status</small><strong class="receipt-unpaid">UNPAID</strong></div></div>
+        <div class="receipt-customer"><div><small>Customer</small><strong id="receipt-customer"></strong></div><div><small>Contact</small><strong id="receipt-phone"></strong></div></div>
+        <div class="receipt-fulfillment"><strong id="receipt-fulfillment"></strong><span id="receipt-destination"></span></div>
+        <div class="receipt-items" id="receipt-items"></div>
+        <div class="receipt-total-row"><span>Subtotal</span><strong id="receipt-subtotal"></strong></div>
+        <div class="receipt-total-row grand"><span>Total</span><strong id="receipt-total"></strong></div>
+        <p class="receipt-note">Please present your order number when collecting your order or receiving your delivery. This is an order confirmation, not proof of payment.</p>
+      </div>
+      <div class="success-actions"><button id="print-order" class="print-order" type="button">Print order</button><button id="order-again" class="submit-order" type="button">Place another order</button></div>
     </section>
   </main>
   <footer>Victoria's · Thank you for supporting our kitchen.</footer>
