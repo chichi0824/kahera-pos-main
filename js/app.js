@@ -27,7 +27,7 @@
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function pad(n) { return String(n).padStart(4, '0'); }
   function timeOf(ts) { return new Date(ts).toLocaleTimeString('en-PH', { hour: 'numeric', minute: '2-digit' }); }
-  var CAT_COLORS = ['#c2410c', '#136a48', '#7c3aed', '#0369a1', '#a16207', '#be185d'];
+  var CAT_COLORS = ['#536D3F', '#887B6C', '#DFA94C', '#BD4C2C', '#A6AE8A', '#B9A995'];
   var METHOD_LABEL = { cash: 'Cash', ewallet: 'E-wallet', card: 'Card' };
   // Kept only to display legacy historical orders created before this feature was removed.
   var DISC_LABEL = { none: '', senior: 'Senior', pwd: 'PWD' };
