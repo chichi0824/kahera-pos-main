@@ -3659,3 +3659,11 @@ table[data-k="topItems"] .portion-breakdown { line-height: 1.45; }
   .tile.tile-choice .tile-options { gap: 4px; }
   .tile.tile-choice .tile-option { min-height: 39px; }
 }
+
+
+/* Keep price options top-aligned within equal-height menu cards.
+   Do not push options to the bottom of cards with fewer content rows. */
+.tile.tile-choice .tile-options {
+  margin-top: 0;
+  align-self: start;
+}
