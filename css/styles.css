@@ -6047,3 +6047,43 @@ body::before {
   .view-register .catalog-refinements { grid-template-columns: minmax(0, 1fr); }
   .top-tools { justify-content: space-between; }
 }
+
+
+/* Register toolbar: search on its own row, categories and refinements together. */
+.view-register .catalog-tools {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px 12px;
+}
+.view-register .catalog-tools > .search {
+  grid-column:1 / -1;
+  width:100%;
+  min-width:0;
+}
+.view-register .catalog-tools > .chips {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+}
+.view-register .catalog-tools > .catalog-refinements {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  width:auto;
+  min-width:0;
+}
+.view-register .catalog-refinements label { flex:0 0 auto; }
+.view-register .catalog-refinements select { min-width:125px; }
+@media (max-width:560px) {
+  .view-register .catalog-tools { grid-template-columns:minmax(0,1fr); }
+  .view-register .catalog-tools > .chips,
+  .view-register .catalog-tools > .catalog-refinements { grid-column:1; }
+  .view-register .catalog-tools > .catalog-refinements { justify-content:flex-start; }
+}
