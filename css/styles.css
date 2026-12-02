@@ -6082,8 +6082,18 @@ body::before {
 .view-register .catalog-refinements label { flex:0 0 auto; }
 .view-register .catalog-refinements select { min-width:125px; }
 @media (max-width:560px) {
-  .view-register .catalog-tools { grid-template-columns:minmax(0,1fr); }
-  .view-register .catalog-tools > .chips,
-  .view-register .catalog-tools > .catalog-refinements { grid-column:1; }
-  .view-register .catalog-tools > .catalog-refinements { justify-content:flex-start; }
+  .view-register .catalog-tools {
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    overflow-x:auto;
+  }
+  .view-register .catalog-tools > .chips { grid-column:1; min-width:0; }
+  .view-register .catalog-tools > .catalog-refinements {
+    grid-column:2;
+    width:max-content;
+    justify-content:flex-end;
+    flex-wrap:nowrap;
+  }
+  .view-register .catalog-refinements label { flex:0 0 auto; }
+  .view-register .catalog-refinements select { min-width:105px; }
 }
