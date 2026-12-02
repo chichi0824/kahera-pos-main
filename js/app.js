@@ -873,7 +873,6 @@
     $('menuAdminFilters').innerHTML = '<button type="button" class="chip" data-admin-cat="all" aria-pressed="' + (S.menuAdminCat === 'all') + '">All</button>' + S.categories.map(function (c) { return '<button type="button" class="chip" data-admin-cat="' + esc(c.id) + '" aria-pressed="' + (S.menuAdminCat === c.id) + '">' + esc(categoryLabel(c)) + '</button>'; }).join('');
     byId('menu-admin-sort').value = S.menuAdminSort || 'alphabetical';
     byId('menu-admin-status').value = S.menuAdminAvailability || 'all';
-    $('menuAvailabilityFilters').innerHTML = '';
     var query = String(S.menuAdminQuery || '').trim().toLocaleLowerCase();
     var visibleMenu = S.menu.filter(function (m) {
       var categoryMatch = S.menuAdminCat === 'all' || m.cat === S.menuAdminCat;
