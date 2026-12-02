@@ -136,6 +136,7 @@
     var button=$('place-order');button.disabled=true;button.textContent='Sending your order…';
     cloud.createPublicOrder(payload).then(showSuccess).catch(function(error){$('form-error').textContent=error.message||'We could not send your order. Please try again.';button.disabled=false;button.textContent='Place order · '+money(total());});
   });
+  $('print-order').addEventListener('click',function(){window.print();});
   $('order-again').addEventListener('click',function(){cart=[];requestId=null;$('customer-form').reset();setFulfillment();renderCart();$('order-success').hidden=true;document.querySelector('.layout').hidden=false;document.querySelector('.hero').hidden=false;window.scrollTo({top:0,behavior:'smooth'});});
   var orderingIsClosed=false;
   function loadCustomerMenu(){
