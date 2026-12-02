@@ -336,7 +336,7 @@
     });
     syncCartPrices();
     S.view = store.get('view', 'register');
-    S.cat = 'all'; S.q = ''; S.paying = false; S.method = 'cash'; S.menuAdminCat = 'all'; S.menuAdminAvailability = 'all'; S.menuAdminQuery = '';
+    S.cat = 'all'; S.q = ''; S.registerSort = 'alphabetical'; S.registerStatus = 'all'; S.paying = false; S.method = 'cash'; S.menuAdminCat = 'all'; S.menuAdminAvailability = 'all'; S.menuAdminSort = 'alphabetical'; S.menuAdminQuery = '';
   }
   function saveCart() { store.set('cart', S.cart); }
   function syncCartPrices() {
@@ -439,9 +439,36 @@
     return S.cart.lines.filter(function (x) { return x.id === id; }).reduce(function (n, line) { return n + line.qty; }, 0);
   }
 
+  function menuStatus(item){
+    if(item && item.available===false)return 'unavailable';
+    if(item && item.soldOut===true)return 'soldout';
+    if(hasPriceOptions(item)){
+      var variants=item.variants||[];
+      if(variants.length && variants.every(function(v){return v.soldOut===true;}))return 'soldout';
+      if(variants.length && variants.every(function(v){return v.available===false;}))return 'unavailable';
+    }
+    return 'available';
+  }
+  function menuSearchText(item){
+    return [item.name].concat((item.variants||[]).map(function(v){return v.name;})).join(' ').toLocaleLowerCase();
+  }
+  function sortMenuItems(items,mode){
+    return items.slice().sort(function(x,y){
+      if(mode==='availability'){
+        var rank={available:0,unavailable:1,soldout:2};
+        var delta=rank[menuStatus(x)]-rank[menuStatus(y)];
+        if(delta)return delta;
+      }
+      return String(x.name||'').localeCompare(String(y.name||''),undefined,{sensitivity:'base',numeric:true});
+    });
+  }
   function renderGrid(bumpId){
-    var q=S.q.trim().toLowerCase(),visible=S.menu.filter(function(m){return (hasPriceOptions(m)||m.available)&&(S.cat==='all'||m.cat===S.cat)&&(!q||m.name.toLowerCase().indexOf(q)!==-1);});
-    visible.sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true});});
+    var q=S.q.trim().toLocaleLowerCase(),visible=S.menu.filter(function(m){
+      var status=menuStatus(m);
+      return (S.cat==='all'||m.cat===S.cat)&&(!q||menuSearchText(m).indexOf(q)!==-1)&&
+        (S.registerStatus==='all'||status===S.registerStatus);
+    });
+    visible=sortMenuItems(visible,S.registerSort);
     if(!visible.length){$('grid').innerHTML='<p class="empty">No menu items match “'+esc(S.q)+'”. Add one in the Menu tab.</p>';return;}
     if(S.cat!=='all'){$('grid').innerHTML=visible.map(function(m){return renderTile(m,bumpId);}).join('');return;}
     $('grid').innerHTML=orderedCategories().map(function(cat){
@@ -844,15 +871,17 @@
     $('newCat').innerHTML = catOpts(defaultCat.id);
     updateNewVariantControl();
     $('menuAdminFilters').innerHTML = '<button type="button" class="chip" data-admin-cat="all" aria-pressed="' + (S.menuAdminCat === 'all') + '">All</button>' + S.categories.map(function (c) { return '<button type="button" class="chip" data-admin-cat="' + esc(c.id) + '" aria-pressed="' + (S.menuAdminCat === c.id) + '">' + esc(categoryLabel(c)) + '</button>'; }).join('');
-    $('menuAvailabilityFilters').innerHTML = [{id:'all',label:'All status'},{id:'available',label:'Available'},{id:'unavailable',label:'Unavailable'}].map(function (filter) { return '<button type="button" class="chip" data-admin-availability="' + filter.id + '" aria-pressed="' + ((S.menuAdminAvailability || 'all') === filter.id) + '">' + filter.label + '</button>'; }).join('');
+    byId('menu-admin-sort').value = S.menuAdminSort || 'alphabetical';
+    byId('menu-admin-status').value = S.menuAdminAvailability || 'all';
+    $('menuAvailabilityFilters').innerHTML = '';
     var query = String(S.menuAdminQuery || '').trim().toLocaleLowerCase();
     var visibleMenu = S.menu.filter(function (m) {
       var categoryMatch = S.menuAdminCat === 'all' || m.cat === S.menuAdminCat;
-      var searchMatch = !query || String(m.name || '').toLocaleLowerCase().indexOf(query) !== -1;
-      var available = menuItemIsAvailable(m);
-      var availabilityMatch = (S.menuAdminAvailability || 'all') === 'all' || ((S.menuAdminAvailability === 'available') === available);
-      return categoryMatch && searchMatch && availabilityMatch;
+      var searchMatch = !query || menuSearchText(m).indexOf(query) !== -1;
+      var statusMatch = (S.menuAdminAvailability || 'all') === 'all' || menuStatus(m) === S.menuAdminAvailability;
+      return categoryMatch && searchMatch && statusMatch;
     });
+    visibleMenu = sortMenuItems(visibleMenu,S.menuAdminSort || 'alphabetical');
     var h = '<colgroup><col class="menu-col-item"><col class="menu-col-category hide-sm"><col class="menu-col-pricing"><col class="menu-col-status"><col class="menu-col-delete"></colgroup><thead><tr><th>Item</th><th class="hide-sm">Category</th><th>Pricing / Options</th><th>Status</th><th class="num"><span class="sr-only">Delete</span></th></tr></thead><tbody>';
     var adminCategories = orderedCategories().filter(function (c) { return S.menuAdminCat === 'all' || c.id === S.menuAdminCat; });
     adminCategories.forEach(function (cat) {
@@ -1029,6 +1058,8 @@
       S.cat = b.getAttribute('data-cat'); renderCats(); renderGrid();
     });
     byId('k-search').addEventListener('input', function (e) { S.q = e.target.value; renderGrid(); });
+    byId('register-sort').addEventListener('change',function(e){S.registerSort=e.target.value;renderGrid();});
+    byId('register-status').addEventListener('change',function(e){S.registerStatus=e.target.value;renderGrid();});
     byId('k-search').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
         var first = $('grid').querySelector('[data-add]:not([aria-disabled])');
@@ -1285,10 +1316,8 @@
       var b = e.target.closest('[data-admin-cat]'); if (!b) return;
       S.menuAdminCat = b.getAttribute('data-admin-cat'); renderMenuAdmin();
     });
-    $('menuAvailabilityFilters').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-admin-availability]'); if (!b) return;
-      S.menuAdminAvailability = b.getAttribute('data-admin-availability'); renderMenuAdmin();
-    });
+    byId('menu-admin-sort').addEventListener('change',function(e){S.menuAdminSort=e.target.value;renderMenuAdmin();});
+    byId('menu-admin-status').addEventListener('change',function(e){S.menuAdminAvailability=e.target.value;renderMenuAdmin();});
     $('menuAdminSearch').addEventListener('input', function (e) {
       S.menuAdminQuery = e.target.value; renderMenuAdmin();
     });
