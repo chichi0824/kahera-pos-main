@@ -3667,3 +3667,14 @@ table[data-k="topItems"] .portion-breakdown { line-height: 1.45; }
   margin-top: 0;
   align-self: start;
 }
+
+
+/* Keep POS catalog card content anchored to the top.
+   The previous space-between distribution pushed photos and labels apart
+   when neighboring cards had more price options. */
+.tile.tile-choice {
+  justify-content: flex-start;
+}
+.tile.tile-choice .tile-options {
+  margin-top: 0;
+}
