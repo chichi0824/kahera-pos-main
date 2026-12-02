@@ -46,7 +46,7 @@
   // Persistent notification center; separate from existing order alert controls.
   var notificationCenterItems = store.get('notificationCenterItems', []);
   if (!Array.isArray(notificationCenterItems)) notificationCenterItems = [];
-  function notificationTime(ts) { return new Date(ts).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+  function notificationTime(ts) { return new Date(ts).toLocaleString('en-PH',{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
   function saveNotificationCenter() { store.set('notificationCenterItems', notificationCenterItems); renderNotificationCenter(); }
   function addCenterNotification(item) {
     if (notificationCenterItems.some(function(n){return n.id===String(item.id);})) return;
@@ -1510,7 +1510,7 @@
       }).catch(function(error){$('changePasswordError').textContent=error.message||'Could not change password.';}).finally(function(){submit.disabled=false;submit.textContent='Change password';});
     });
 
-    $('notificationBell').addEventListener('click',function(event){event.stopPropagation();var panel=$('notificationPanel'),open=!panel.hidden;panel.hidden=open;$('notificationBell').setAttribute('aria-expanded',String(!open));if(!open)markCenterNotificationsRead();});
+    $('notificationBell').addEventListener('click',function(event){event.preventDefault();event.stopPropagation();var panel=$('notificationPanel'),bell=$('notificationBell'),open=bell.getAttribute('aria-expanded')==='true';panel.hidden=open;bell.setAttribute('aria-expanded',String(!open));if(!open)renderNotificationCenter();});
     $('notificationList').addEventListener('click',function(event){var item=event.target.closest('[data-notification-id]');if(!item)return;var id=item.getAttribute('data-notification-id'),n=notificationCenterItems.find(function(x){return x.id===id;});if(n){n.read=true;saveNotificationCenter();}var view=item.getAttribute('data-notification-view');if(view){$('notificationPanel').hidden=true;$('notificationBell').setAttribute('aria-expanded','false');setView(view);}});
     $('notificationMarkRead').addEventListener('click',markCenterNotificationsRead);
     $('notificationClear').addEventListener('click',clearCenterNotifications);
