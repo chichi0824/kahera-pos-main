@@ -441,6 +441,7 @@
 
   function renderGrid(bumpId){
     var q=S.q.trim().toLowerCase(),visible=S.menu.filter(function(m){return (hasPriceOptions(m)||m.available)&&(S.cat==='all'||m.cat===S.cat)&&(!q||m.name.toLowerCase().indexOf(q)!==-1);});
+    visible.sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),undefined,{sensitivity:'base',numeric:true});});
     if(!visible.length){$('grid').innerHTML='<p class="empty">No menu items match “'+esc(S.q)+'”. Add one in the Menu tab.</p>';return;}
     if(S.cat!=='all'){$('grid').innerHTML=visible.map(function(m){return renderTile(m,bumpId);}).join('');return;}
     $('grid').innerHTML=orderedCategories().map(function(cat){
