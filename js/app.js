@@ -336,7 +336,7 @@
     });
     syncCartPrices();
     S.view = store.get('view', 'register');
-    S.cat = 'all'; S.q = ''; S.registerSort = 'alphabetical'; S.registerStatus = 'available'; S.paying = false; S.method = 'cash'; S.menuAdminCat = 'all'; S.menuAdminAvailability = 'all'; S.menuAdminSort = 'alphabetical'; S.menuAdminQuery = '';
+    S.cat = 'all'; S.q = ''; S.registerSort = 'alphabetical'; S.registerStatus = 'available'; S.paying = false; S.method = 'cash'; S.menuAdminCat = 'all'; S.menuAdminAvailability = 'available'; S.menuAdminSort = 'alphabetical'; S.menuAdminQuery = '';
   }
   function saveCart() { store.set('cart', S.cart); }
   function syncCartPrices() {
@@ -872,7 +872,7 @@
     updateNewVariantControl();
     $('menuAdminFilters').innerHTML = '<button type="button" class="chip" data-admin-cat="all" aria-pressed="' + (S.menuAdminCat === 'all') + '">All</button>' + S.categories.map(function (c) { return '<button type="button" class="chip" data-admin-cat="' + esc(c.id) + '" aria-pressed="' + (S.menuAdminCat === c.id) + '">' + esc(categoryLabel(c)) + '</button>'; }).join('');
     byId('menu-admin-sort').value = S.menuAdminSort || 'alphabetical';
-    byId('menu-admin-status').value = S.menuAdminAvailability || 'all';
+    byId('menu-admin-status').value = S.menuAdminAvailability || 'available';
     var query = String(S.menuAdminQuery || '').trim().toLocaleLowerCase();
     var visibleMenu = S.menu.filter(function (m) {
       var categoryMatch = S.menuAdminCat === 'all' || m.cat === S.menuAdminCat;
