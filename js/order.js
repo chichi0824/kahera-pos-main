@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  var cloud=window.KaheraCloud,menu=[],categories=[],cart=[],activeCategory='all',requestId=null;
+  var cloud=window.KaheraCloud,menu=[],categories=[],cart=[],activeCategory='all',requestId=null,storeName="Victoria's";
   var $=function(id){return document.getElementById(id);};
   var themeButton=$('theme-toggle');
   function applyTheme(theme){document.documentElement.setAttribute('data-theme',theme);if(themeButton){themeButton.textContent=theme==='dark'?'☀':'◐';themeButton.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');}}
@@ -95,8 +95,26 @@
     if(!delivery){$('delivery-address').value='';$('contact-to-confirm').checked=false;}
   }
   function showSuccess(order){
+    var when=new Date(order.ts||Date.now()).toLocaleString('en-PH',{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    var fulfillment=order.fulfillmentType==='delivery'?'Delivery':'Pickup';
+    var destination=order.fulfillmentType==='delivery'?(order.deliveryContactRequested?'Store will contact you to confirm the delivery address.':'Delivery address: '+order.deliveryAddress):'Pickup at the store.';
+    var lines=(order.lines||[]).map(function(line){
+      var description=(line.variantName?line.variantName:(line.portion==='half'?'Half portion':'Full portion'));
+      var lineTotal=Number.isSafeInteger(line.lineTotal)?line.lineTotal:line.price*line.qty;
+      return '<div class="receipt-item"><div><strong>'+esc(line.qty)+' × '+esc(line.name)+'</strong><small>'+esc(description)+' · '+money(line.price)+' each</small></div><strong>'+money(lineTotal)+'</strong></div>';
+    }).join('');
+    var gross=order.totals&&Number.isSafeInteger(order.totals.gross)?order.totals.gross:(order.lines||[]).reduce(function(sum,line){return sum+line.price*line.qty;},0);
+    var finalTotal=order.totals&&Number.isSafeInteger(order.totals.total)?order.totals.total:gross;
     $('success-number').textContent=order.no;
-    $('success-detail').textContent=order.fulfillmentType==='delivery'?(order.deliveryContactRequested?'The store will contact you to confirm your delivery address.':'Your order is for delivery to '+order.deliveryAddress+'.'):'Your order is for pickup at the store.';
+    $('receipt-store-name').textContent=storeName;
+    $('receipt-date').textContent=when;
+    $('receipt-customer').textContent=order.customerName||'';
+    $('receipt-phone').textContent=order.customerPhone||'';
+    $('receipt-fulfillment').textContent=fulfillment;
+    $('receipt-destination').textContent=destination;
+    $('receipt-items').innerHTML=lines;
+    $('receipt-subtotal').textContent=money(gross);
+    $('receipt-total').textContent=money(finalTotal);
     $('order-success').hidden=false;
     document.querySelector('.layout').hidden=true;
     document.querySelector('.hero').hidden=true;
@@ -124,7 +142,7 @@
     return cloud.getMenu().then(function(data){
       categories=data.categories||[];menu=(data.menu||[]).filter(function(m){return (m.variants&&m.variants.length)|| (m.available!==false&&!m.soldOut);});
       var businessName=data.settings&&data.settings.bizName||"Victoria's";
-      $('store-name').textContent=businessName;
+      storeName=businessName;$('store-name').textContent=businessName;
       var storeSubtitle=data.settings&&data.settings.bizNote||'';
       $('store-note').textContent=storeSubtitle?'Order Online · '+storeSubtitle:'Order Online';
       var storeIcon=data.settings&&data.settings.brandIcon||'icons/kahera-icon.png';
