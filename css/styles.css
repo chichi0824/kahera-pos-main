@@ -6313,3 +6313,91 @@ body::before {
   #view-menu .menu-admin-refinements label { gap:4px; }
   #view-menu .menu-admin-refinements select { min-width:92px; }
 }
+
+
+/* Prevent Sort/Status controls from colliding or extending beyond the toolbar. */
+.view-register .catalog-tools {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.view-register .catalog-tools > .chips {
+  grid-column:1;
+  min-width:0;
+  width:100%;
+}
+.view-register .catalog-tools > .catalog-refinements {
+  grid-column:2;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;
+  justify-content:stretch;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.view-register .catalog-refinements label {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+  min-width:0;
+  width:100%;
+}
+.view-register .catalog-refinements select {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+
+#view-menu .menu-admin-filter-groups {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+#view-menu .menu-admin-filter-groups > .menu-admin-filters {
+  grid-column:1;
+  width:100%;
+  min-width:0;
+}
+#view-menu .menu-admin-refinements {
+  grid-column:2;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+#view-menu .menu-admin-refinements label {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:4px;
+  min-width:0;
+  width:100%;
+}
+#view-menu .menu-admin-refinements select {
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+
+@media (max-width:600px) {
+  .view-register .catalog-tools { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .view-register .catalog-tools > .catalog-refinements { gap:5px; }
+  .view-register .catalog-refinements label { font-size:.72rem; }
+  .view-register .catalog-refinements select { padding:7px 20px 7px 7px; font-size:.76rem; }
+  #view-menu .menu-admin-filter-groups { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #view-menu .menu-admin-refinements { gap:5px; }
+  #view-menu .menu-admin-refinements label { font-size:.72rem; }
+  #view-menu .menu-admin-refinements select { min-width:0; padding:7px 20px 7px 7px; font-size:.76rem; }
+}
