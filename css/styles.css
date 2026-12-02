@@ -5961,3 +5961,76 @@ body::before {
   .catalog-refinements label { flex: 1 1 145px; }
   .catalog-refinements select { flex: 1; min-width: 0; }
 }
+
+
+/* Final responsive pass: POS catalog controls, Menu filters, and notification popover. */
+.topbar { position: relative; z-index: 30; overflow: visible; }
+.top-tools, .notification-center { min-width: 0; }
+.notification-center { z-index: 40; }
+.notification-panel {
+  z-index: 1200;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(520px, calc(100dvh - 110px));
+}
+.notification-list { overscroll-behavior: contain; }
+.notification-item-content time { display: block; margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .view-register .catalog-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .view-register .catalog-tools > .search { width: 100%; min-width: 0; }
+  .view-register .catalog-tools > .chips {
+    display: flex;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    padding-bottom: 3px;
+  }
+  .view-register .catalog-refinements {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .view-register .catalog-refinements label {
+    min-width: 0;
+    display: grid;
+    gap: 5px;
+  }
+  .view-register .catalog-refinements select { width: 100%; min-width: 0; }
+  .menu-admin-toolbar { min-width: 0; }
+  .menu-admin-filter-groups { min-width: 0; }
+  .menu-admin-filter-groups .menu-admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+}
+@media (max-width: 600px) {
+  .topbar { gap: 9px; }
+  .top-tools {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .top-tools .customer-order-link { max-width: 100%; }
+  .notification-panel {
+    position: fixed;
+    top: 72px;
+    right: 12px;
+    left: auto;
+    width: min(380px, calc(100vw - 24px));
+    max-height: calc(100dvh - 92px);
+  }
+  .view-register .catalog-refinements { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .menu-admin-toolbar { padding: 10px; }
+  .menu-admin-search, .menu-admin-search input { width: 100%; min-width: 0; }
+}
+@media (max-width: 380px) {
+  .view-register .catalog-refinements { grid-template-columns: minmax(0, 1fr); }
+  .top-tools { justify-content: space-between; }
+}
