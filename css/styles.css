@@ -6401,3 +6401,115 @@ body::before {
   #view-menu .menu-admin-refinements label { font-size:.72rem; }
   #view-menu .menu-admin-refinements select { min-width:0; padding:7px 20px 7px 7px; font-size:.76rem; }
 }
+
+
+/* Victoria's palette — staff dashboard. Color-only theme layer. */
+:root {
+  --bg: #FAF8F0;
+  --surface: #FFFEF9;
+  --surface-2: #E7EDCE;
+  --ink: #35261F;
+  --muted: #887B6C;
+  --line: #DED6C8;
+  --accent: #536D3F;
+  --accent-soft: #E7EDCE;
+  --accent-ink: #FFFFFF;
+  --gold: #DFA94C;
+  --gold-soft: #F5EBD4;
+  --danger: #BD4C2C;
+  --danger-soft: #F7E5DE;
+  --paper: #FAF8F0;
+  --paper-ink: #35261F;
+  --shadow: 0 1px 2px rgba(53,38,31,.06), 0 8px 24px rgba(53,38,31,.07);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #25211D;
+    --surface: #352B25;
+    --surface-2: #44382F;
+    --ink: #FAF8F0;
+    --muted: #C2B5A6;
+    --line: #625448;
+    --accent: #536D3F;
+    --accent-soft: #E7EDCE;
+    --accent-ink: #FFFFFF;
+    --gold: #DFA94C;
+    --gold-soft: #4A3A24;
+    --danger: #BD4C2C;
+    --danger-soft: #4C2D25;
+    --paper: #FAF8F0;
+    --paper-ink: #35261F;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #25211D;
+  --surface: #352B25;
+  --surface-2: #44382F;
+  --ink: #FAF8F0;
+  --muted: #C2B5A6;
+  --line: #625448;
+  --accent: #536D3F;
+  --accent-soft: #E7EDCE;
+  --accent-ink: #FFFFFF;
+  --gold: #DFA94C;
+  --gold-soft: #4A3A24;
+  --danger: #BD4C2C;
+  --danger-soft: #4C2D25;
+  --paper: #FAF8F0;
+  --paper-ink: #35261F;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: var(--shadow);
+}
+.tabs button[aria-selected="true"] .count {
+  background: #E7EDCE;
+  color: #35261F;
+}
+.chip[aria-pressed="true"],
+.seg button[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.btn.primary,
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn:not(.primary):not(.danger):hover:not(:disabled),
+.icon-btn:hover,
+.quick button:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+:focus-visible {
+  outline-color: var(--accent);
+}
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--accent);
+}
+.sold-out-tag,
+.pill.disc,
+.change.short {
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+.err,
+.confirm,
+.btn.danger {
+  color: var(--danger);
+}
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
