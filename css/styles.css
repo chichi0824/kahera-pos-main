@@ -5896,3 +5896,22 @@ body::before {
 .tile.tile-choice .tile-options {
   margin-top: 0;
 }
+
+
+/* Final POS Register alignment override: anchor the photo, category marker,
+   item title, and price choices to the top of each card. */
+.view-register .tile.tile-choice {
+  align-items: start;
+}
+.view-register .tile.tile-choice .tile-photo {
+  align-self: start;
+  grid-row: 1 / span 3;
+}
+.view-register .tile.tile-choice .t-cat,
+.view-register .tile.tile-choice .t-name,
+.view-register .tile.tile-choice .tile-options {
+  align-self: start;
+}
+.view-register .tile.tile-choice .tile-options {
+  margin-top: 0;
+}
