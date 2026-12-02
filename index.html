@@ -173,6 +173,22 @@
                 role="group"
                 aria-label="Menu categories"
               ></div>
+              <div class="catalog-refinements" aria-label="Register menu sorting and filters">
+                <label>Sort
+                  <select id="register-sort" aria-label="Sort register menu">
+                    <option value="alphabetical">Alphabetical</option>
+                    <option value="availability">Availability</option>
+                  </select>
+                </label>
+                <label>Show
+                  <select id="register-status" aria-label="Filter register menu status">
+                    <option value="all">All items</option>
+                    <option value="available">Available</option>
+                    <option value="unavailable">Unavailable</option>
+                    <option value="soldout">Sold out</option>
+                  </select>
+                </label>
+              </div>
             </div>
             <div class="grid" data-k="grid"></div>
           </div>
@@ -425,7 +441,22 @@
                 </label>
                 <div class="menu-admin-filter-groups">
                   <div class="menu-admin-filters" data-k="menuAdminFilters" role="group" aria-label="Filter menu by category"></div>
-                  <div class="menu-admin-filters menu-availability-filters" data-k="menuAvailabilityFilters" role="group" aria-label="Filter menu by availability"></div>
+                  <div class="catalog-refinements menu-admin-refinements">
+                    <label>Sort
+                      <select id="menu-admin-sort" aria-label="Sort menu items">
+                        <option value="alphabetical">Alphabetical</option>
+                        <option value="availability">Availability</option>
+                      </select>
+                    </label>
+                    <label>Status
+                      <select id="menu-admin-status" aria-label="Filter menu item status">
+                        <option value="all">All items</option>
+                        <option value="available">Available</option>
+                        <option value="unavailable">Unavailable</option>
+                        <option value="soldout">Sold out</option>
+                      </select>
+                    </label>
+                  </div>
                 </div>
               </div>
               <div class="table-wrap menu-items-table-wrap">
