@@ -433,3 +433,40 @@ input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   background:var(--accent);
   color:#FFFFFF;
 }
+
+
+/* Customer order confirmation receipt */
+.success-panel{max-width:620px;text-align:center}
+.success-order-number{margin:0 0 18px!important}
+.customer-receipt{max-width:480px;margin:20px auto;padding:22px;text-align:left;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+.receipt-brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.receipt-brand strong{font-size:1.1rem;color:var(--ink)}
+.receipt-brand span{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.receipt-meta,.receipt-customer{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.receipt-meta small,.receipt-customer small{display:block;margin-bottom:4px;color:var(--muted);font-size:.7rem}
+.receipt-meta strong,.receipt-customer strong{display:block;font-size:.84rem;overflow-wrap:anywhere;color:var(--ink)}
+.receipt-unpaid{color:#a66b12!important}
+.receipt-fulfillment{padding:13px 0;border-bottom:1px solid var(--line)}
+.receipt-fulfillment strong,.receipt-fulfillment span{display:block}
+.receipt-fulfillment span{margin-top:4px;color:var(--muted);font-size:.82rem;line-height:1.45}
+.receipt-items{padding:6px 0}
+.receipt-item{display:flex;justify-content:space-between;gap:14px;padding:9px 0}
+.receipt-item>div{min-width:0}
+.receipt-item strong{font-size:.84rem;color:var(--ink)}
+.receipt-item small{display:block;margin-top:3px;color:var(--muted);font-size:.74rem}
+.receipt-item>strong{white-space:nowrap}
+.receipt-total-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:var(--muted);font-size:.85rem}
+.receipt-total-row.grand{margin-top:3px;padding-top:13px;border-top:1px solid var(--line);font-size:1.05rem;color:var(--ink)}
+.receipt-total-row.grand strong{font-size:1.2rem}
+.receipt-note{margin:14px 0 0!important;padding-top:12px;border-top:1px dashed var(--line);font-size:.72rem!important}
+.success-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.print-order{padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  .order-header,main>section:not(#order-success),footer,.success-icon,.success-actions{display:none!important}
+  #order-success{display:block!important;max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:#fff!important;color:#111!important}
+  #order-success h2,#order-success p{color:#111!important}
+  .customer-receipt{max-width:none;margin:16px auto;padding:18px;border:1px solid #bbb;background:#fff!important;color:#111!important;break-inside:avoid}
+  .receipt-brand strong,.receipt-meta strong,.receipt-customer strong,.receipt-item strong,.receipt-total-row.grand{color:#111!important}
+  .receipt-note,.receipt-item small,.receipt-fulfillment span,.receipt-meta small,.receipt-customer small{color:#555!important}
+}
