@@ -3678,3 +3678,61 @@ table[data-k="topItems"] .portion-breakdown { line-height: 1.45; }
 .tile.tile-choice .tile-options {
   margin-top: 0;
 }
+
+
+/* Keep menu and register filter controls on one horizontal line. */
+.menu-admin-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.menu-admin-filter-groups {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  white-space: nowrap;
+}
+.menu-admin-filter-groups .menu-admin-filters {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.menu-admin-filters.menu-availability-filters {
+  padding: 0 0 0 10px;
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+.menu-admin-filter-groups .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.catalog-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+.catalog-tools > .chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.catalog-tools > .chips .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
