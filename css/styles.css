@@ -3638,3 +3638,24 @@ table[data-k="topItems"] .portion-breakdown { line-height: 1.45; }
     max-height: min(72vh, 680px);
   }
 }
+
+
+/* Keep variant and portion choices in a consistent two-column grid.
+   A third option starts a new row at the same width instead of stretching. */
+.tile.tile-choice .tile-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.tile.tile-choice .tile-option {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+}
+.tile.tile-choice .tile-option:only-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 560px) {
+  .tile.tile-choice .tile-options { gap: 4px; }
+  .tile.tile-choice .tile-option { min-height: 39px; }
+}
